@@ -43,7 +43,7 @@ p{margin:0;max-width:56ch}a{color:inherit}img{display:block;max-width:100%}
   <div class="in">
     <div class="t"><h1>I hum it first. Then the machine sings.</h1>
     <p>I am a songwriter from the Afrobeats side of the world. I write the words, hum the melody and tap out the beat. AI helps me turn that into a record you can dance to.</p>
-    <a class="btn" href="https://open.spotify.com/album/1F3QjVUVra9vawuls6I3ND">Play the album on Spotify</a></div>
+    <a class="btn" href="#songs">Hear the songs</a></div>
     <img src="cover.jpg" alt="Album cover for Beyond The Silence: a figure walks toward a glowing doorway with a city on one side and a piano and microphone on the other">
   </div>
 </header>
@@ -87,28 +87,51 @@ p{margin:0;max-width:56ch}a{color:inherit}img{display:block;max-width:100%}
 .songs{padding-block:clamp(56px,8vw,112px)}
 .songs header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 40px;margin-bottom:26px}
 .songs ol{list-style:none;margin:0;padding:0;border-top:3px solid var(--ink)}
-.songs li a{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:15px 0;border-bottom:3px solid var(--ink);text-decoration:none;font-variant-numeric:tabular-nums}
+.songs li{border-bottom:3px solid var(--ink)}
+.songs li button{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;padding:13px 0;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;font-variant-numeric:tabular-nums}
+.ic{width:44px;height:44px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+.ic::before{content:"";width:14px;height:16px;margin-left:4px;background:var(--glow);clip-path:polygon(0 0,100% 50%,0 100%)}
+[aria-expanded=true] .ic{background:var(--ember)}
+[aria-expanded=true] .ic::before{width:14px;height:14px;margin:0;clip-path:none}
+.slot{min-height:80px;margin:0 0 16px;border-radius:12px;overflow:hidden}
+.slot iframe{display:block;width:100%;border:0}
 .songs li b{font:400 clamp(23px,3.2vw,36px)/1.15 Shrikhand,serif}
-.songs li a:hover b{color:var(--ember)}
+.songs li button:hover b,.songs [aria-expanded=true] b{color:var(--ember)}
 .single{background:var(--ember);color:var(--glow);padding-block:clamp(44px,6vw,80px)}
 .single .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:26px 48px}
-.single .btn{background:var(--glow);color:var(--ink)}
-.single div div{display:grid;gap:12px}.single :focus-visible,footer :focus-visible{outline-color:var(--gold)}
+.single .btn{border:0;font:inherit;font-weight:700;cursor:pointer;background:var(--glow);color:var(--ink)}
+.single .slot{flex:1 0 100%;margin:0}
+.single .wrap>div:first-child{display:grid;gap:12px}.single :focus-visible,footer :focus-visible{outline-color:var(--gold)}
 footer{background:var(--ink);color:var(--glow);padding-block:34px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between;align-items:center}
 footer b{font:400 26px Shrikhand,serif}
 footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}footer nav a{display:flex;align-items:center;min-height:44px}
 </style>
 <section class="songs" id="songs"><div class="wrap">
-  <header><h2>Beyond The Silence</h2><p>Nine songs, 31 minutes, released June 2026.</p></header>
+  <header><h2>Beyond The Silence</h2><p>Nine songs. Tap one for a short listen right here. Log in to Spotify to hear it in full, or <a href="https://open.spotify.com/album/1F3QjVUVra9vawuls6I3ND">open the album</a>.</p></header>
   <ol id="list"></ol>
 </div></section>
-<section class="single"><div class="wrap"><div><h2>Beautiful Disaster</h2><p>The latest single, out now.</p></div><a class="btn" href="https://open.spotify.com/track/7gLF8uwjcVHr9edzx5HISB">Play the single</a></div></section>
+<section class="single"><div class="wrap"><div><h2>Beautiful Disaster</h2><p>The latest single, out now.</p></div><button class="btn" type="button" id="solo" aria-expanded="false" data-t="7gLF8uwjcVHr9edzx5HISB" data-n="Beautiful Disaster">Hear the single</button></div></section>
 <footer><div class="wrap"><b>Stuporh</b><nav><a href="https://open.spotify.com/artist/6ccLJZhcPBe2xTRacQCEQB">Spotify</a><a href="https://www.instagram.com/5tup0r/">Instagram</a><a href="https://www.tiktok.com/@stupor31">TikTok</a></nav></div></footer>
 
 <script>{
 const $=i=>document.getElementById(i);
-$('list').innerHTML=[['Seal the deal','3:21','2D7JGL09BP7c89Px4lQApq'],['Touch Down','3:22','1mx9fKxdzyWbiRpMQNQ2WQ'],['Pre-owned emotion','3:36','1kgVzD35ZRazlJ3o2F0UyD'],['Nana','3:20','4IhUbB5in9gj74EyVT9HkX'],['Keep Walking','4:01','5MGNcV2ARyNpFfSJM6shAW'],['Train Of Love','2:43','7AB7Iya6A26yhbkGcLiWa3'],['Naija Pride','4:09','0GX0shR4OVbDITPDaBOSa7'],['Bring it On','2:51','4K2tpJOPgPnC9ZQ5dtP9Tt'],['Take me Away','3:33','0tuqfavg2zeoflTHNP7Eer']].map((s,i)=>`<li><a href="https://open.spotify.com/track/${s[2]}"><span>${i+1}</span><b>${s[0]}</b><span>${s[1]}</span></a></li>`).join('');
+$('list').innerHTML=[['Seal the deal','3:21','2D7JGL09BP7c89Px4lQApq'],['Touch Down','3:22','1mx9fKxdzyWbiRpMQNQ2WQ'],['Pre-owned emotion','3:36','1kgVzD35ZRazlJ3o2F0UyD'],['Nana','3:20','4IhUbB5in9gj74EyVT9HkX'],['Keep Walking','4:01','5MGNcV2ARyNpFfSJM6shAW'],['Train Of Love','2:43','7AB7Iya6A26yhbkGcLiWa3'],['Naija Pride','4:09','0GX0shR4OVbDITPDaBOSa7'],['Bring it On','2:51','4K2tpJOPgPnC9ZQ5dtP9Tt'],['Take me Away','3:33','0tuqfavg2zeoflTHNP7Eer']].map((s,i)=>`<li><button type="button" aria-expanded="false" data-t="${s[2]}" data-n="${s[0]}"><span class="ic"></span><b>${s[0]}</b><span>${s[1]}</span></button></li>`).join('');
+// Spotify's own player opens under the song. If its script is blocked, the plain player still loads.
+let api=null,openBtn=null,slot=null;
+window.onSpotifyIframeApiReady=a=>{api=a};
+const load=new IntersectionObserver(e=>{if(!e.some(x=>x.isIntersecting))return;load.disconnect();const k=document.createElement('script');k.src='https://open.spotify.com/embed/iframe-api/v1';k.async=true;document.body.append(k)},{rootMargin:'900px'});
+load.observe($('songs'));
+const shut=()=>{slot?.remove();openBtn?.setAttribute('aria-expanded','false');slot=openBtn=null};
+const listen=b=>{
+  if(b===openBtn)return shut();
+  shut();openBtn=b;b.setAttribute('aria-expanded','true');
+  const box=slot=document.createElement('div');box.className='slot';b.after(box);
+  if(api){const el=document.createElement('div');box.append(el);api.createController(el,{uri:'spotify:track:'+b.dataset.t,width:'100%',height:80},p=>p.addListener('ready',()=>{if(slot===box)p.play()}))}
+  else box.innerHTML=`<iframe title="Spotify player for ${b.dataset.n}" height="80" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" src="https://open.spotify.com/embed/track/${b.dataset.t}"></iframe>`;
+};
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(b)listen(b)});
+$('solo').addEventListener('click',e=>listen(e.currentTarget));
 const parts=[['Words','<b>Me.</b> Every song starts on the page. I write the lyrics myself, in English and Pidgin.'],['Hum','<b>Me.</b> I hum the tune the way I hear it. No instrument, just the melody and where it should lift.'],['Beat','<b>Me.</b> Sometimes I drum out the beat, so the rhythm has the bounce I want before anything is produced.'],['Song','<b>AI, working from my parts.</b> I feed all of that to an AI music tool called Suno. It sings and plays the parts.']];
 $('steps').innerHTML=parts.map((p,i)=>`<button type="button" data-i="${i}">${p[0]}</button>`).join('');
 const c=$('c'),g=c.getContext('2d'),s=$('s'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
